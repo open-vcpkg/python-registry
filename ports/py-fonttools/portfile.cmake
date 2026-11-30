@@ -2,7 +2,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    fonttools
     VERSION         ${VERSION}
-    SHA512          eb5696163940645744f6d87716c55811af999e38441c69c8ac88797827c22047ba5a950f3635b5767b482dd13f2cbb2cec6790fffd48ada17b3b7689c6822c4d
+    SHA512          b469cde6279f4f9575fd4f9a3eb4f793143988a51deb2c6568cd504a0aa7ff42539268e20e170e093e93df530cf088ed3f987feb9eb9a49ec2a08e6248c9b478
 )
 
 # Otherwise setup.py builds the optional Cython extensions only if another port happened to install Cython first
