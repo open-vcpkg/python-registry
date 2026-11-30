@@ -2,7 +2,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    platformdirs
     VERSION         ${VERSION}
-    SHA512          cb81b1f2b5734d72274c05eb9bb17b20bc649feceeb1b22558a441b7c229f549fd0bf92d62e9e25dcb7eb6d224bd5b59894c17c177fc9ec9806947570aad6bfb
+    SHA512          a421c815db36516af7cdf36bfadd46e3cffab25d81b6473bf0363fdc2360f08221d82848fb217dc4c4402eabe8ff4401a2ecbd5fdb736519d65205663d5691c2
     FILENAME        platformdirs
 )
 

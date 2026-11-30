@@ -4,7 +4,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    python-calamine
     VERSION         ${VERSION}
-    SHA512          79ce5344203ec90638d60908dbbdc0992393e876e9c3ee5915b223eeae62bcb729b1dbf0220d22be8cda19c1dcfa2fc676cc05e0bf0852da46a364891a496c94
+    SHA512          df950e9d8547be88b103f7d43811f5eb3fe3cddce2ea4711ca92609d6be8a0cb58b264b3cc69d10efe8f13c2cae0e1f972c443967ec31562df91e347282c7a35
     FILENAME        python_calamine
 )
 

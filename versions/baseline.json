@@ -61,7 +61,7 @@
       "port-version": 1
     },
     "py-calamine": {
-      "baseline": "0.9.1",
+      "baseline": "0.10.0",
       "port-version": 0
     },
     "py-certifi": {
@@ -129,8 +129,8 @@
       "port-version": 0
     },
     "py-fonttools": {
-      "baseline": "4.68.0",
-      "port-version": 1
+      "baseline": "4.69.1",
+      "port-version": 0
     },
     "py-gast": {
       "baseline": "0.7.0",
@@ -213,7 +213,7 @@
       "port-version": 1
     },
     "py-lxml": {
-      "baseline": "6.1.3",
+      "baseline": "6.2.1",
       "port-version": 0
     },
     "py-markupsafe": {
@@ -237,7 +237,7 @@
       "port-version": 0
     },
     "py-narwhals": {
-      "baseline": "2.29.0",
+      "baseline": "2.30.0",
       "port-version": 0
     },
     "py-networkx": {
@@ -257,8 +257,8 @@
       "port-version": 1
     },
     "py-packaging": {
-      "baseline": "26.3",
-      "port-version": 1
+      "baseline": "26.4",
+      "port-version": 0
     },
     "py-pandas": {
       "baseline": "3.1.1",
@@ -281,11 +281,11 @@
       "port-version": 1
     },
     "py-platformdirs": {
-      "baseline": "4.14.8",
+      "baseline": "4.14.9",
       "port-version": 0
     },
     "py-plotly": {
-      "baseline": "7.1.0",
+      "baseline": "7.2.0",
       "port-version": 0
     },
     "py-pluggy": {
@@ -437,7 +437,7 @@
       "port-version": 0
     },
     "py-setuptools-rust": {
-      "baseline": "1.13.0",
+      "baseline": "1.14.0",
       "port-version": 0
     },
     "py-setuptools-scm": {
