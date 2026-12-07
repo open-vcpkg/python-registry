@@ -1,6 +1,6 @@
 {
   "name": "py-versioneer",
-  "version": "0.29",
+  "version": "0.30",
   "description": "VCS-based automatic version string management.",
   "homepage": "https://github.com/python-versioneer/python-versioneer",
   "dependencies": [

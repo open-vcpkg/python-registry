@@ -4,7 +4,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    soupsieve
     VERSION         ${VERSION}
-    SHA512          69f2c22a86998fcf8b4a46122e11f297fe8e616f5287dcc14862b84269dbaf008c84e0f29c8e5394a529619e20e894f0f1eef7b61decf0f7ea1b6206ada884a1
+    SHA512          bf80d43ae370a4523c033d776fec37c463cfe6e69d772488e6b48aad650291c7b74ed7e1c821df48c94844209023de503921ea967253bdc0a0795ddab1472d99
 )
 
 vcpkg_python_build_and_install_wheel(SOURCE_PATH "${SOURCE_PATH}")
