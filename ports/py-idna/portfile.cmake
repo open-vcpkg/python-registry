@@ -4,7 +4,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    idna
     VERSION         ${VERSION}
-    SHA512          06710a742decc31d14e9007153e78b961c13ff85fc43b02cfa80d5084ff448567736f45fcb9dd72a677d22ff950165bb7b90e52d602180c16ecd1e0c10f7d635
+    SHA512          5857b3fa6b36e4b07b67942750fc0ea08ac32a7df1d1e14a540e0e5c1f89026f8cfbfb0812ceae217a91c1ed00742441007d16be5e4b4e2a22c86d04d56920b6
 )
 
 vcpkg_python_build_and_install_wheel(SOURCE_PATH "${SOURCE_PATH}")

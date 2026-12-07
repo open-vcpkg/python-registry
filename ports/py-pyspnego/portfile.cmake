@@ -2,7 +2,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    pyspnego
     VERSION         ${VERSION}
-    SHA512          ae24f43d0d2936c425158c2c5d807785bbe7dbc2b2c50477ffd413fcb851893ffc62412c684ce267551c1b87c6055929baec3ff74bbda37f7d9e004b4ceb82ba
+    SHA512          a1f6ddfb8797c6128be8a69b69ff1b6bdd5cd99bce76a6fc7e6af79cb137e5375056eb3d393680b5e5fcec037b25f5bcec74ef0ddf54b2e6967fc3203b2153f5
 )
 
 vcpkg_python_build_and_install_wheel(SOURCE_PATH "${SOURCE_PATH}")

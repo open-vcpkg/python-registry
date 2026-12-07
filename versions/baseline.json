@@ -93,7 +93,7 @@
       "port-version": 2
     },
     "py-cryptography": {
-      "baseline": "50.0.2",
+      "baseline": "51.0.1",
       "port-version": 0
     },
     "py-cycler": {
@@ -141,7 +141,7 @@
       "port-version": 0
     },
     "py-geopandas": {
-      "baseline": "1.2.0",
+      "baseline": "1.2.1",
       "port-version": 0
     },
     "py-gpep517": {
@@ -161,7 +161,7 @@
       "port-version": 0
     },
     "py-idna": {
-      "baseline": "3.20",
+      "baseline": "3.21",
       "port-version": 0
     },
     "py-importlib-resources": {
@@ -261,7 +261,7 @@
       "port-version": 0
     },
     "py-pandas": {
-      "baseline": "3.1.1",
+      "baseline": "3.1.2",
       "port-version": 0
     },
     "py-pathspec": {
@@ -373,7 +373,7 @@
       "port-version": 1
     },
     "py-pyspnego": {
-      "baseline": "0.12.4",
+      "baseline": "0.13.0",
       "port-version": 0
     },
     "py-pythran": {
@@ -413,8 +413,8 @@
       "port-version": 0
     },
     "py-scikit-build": {
-      "baseline": "0.19.1",
-      "port-version": 3
+      "baseline": "1.0.0",
+      "port-version": 0
     },
     "py-scikit-build-core": {
       "baseline": "1.1.2",
@@ -457,7 +457,7 @@
       "port-version": 2
     },
     "py-soupsieve": {
-      "baseline": "4.1.3",
+      "baseline": "4.1.4",
       "port-version": 0
     },
     "py-sspilib": {
@@ -493,7 +493,7 @@
       "port-version": 0
     },
     "py-versioneer": {
-      "baseline": "0.29",
+      "baseline": "0.30",
       "port-version": 0
     },
     "py-waitress": {

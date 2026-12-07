@@ -4,7 +4,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    versioneer
     VERSION         ${VERSION}
-    SHA512          7fcab2e196f7f5872f64482a5de4fecf65b5d8c4b84174cccaac0e951b8eb5f20a4253fa61b89b5d7ea2857205b8a72d925efa92574119741b0f331bf8da8877
+    SHA512          9f0fc630e4f8ac2bf67d8edeb39d4461b09af8cd477c81bcd202f5ef7a558ad406bf55cd9558eb7226b29cf63eabb6f6725028db12d612960462728be1937f65
     FILENAME        versioneer
 )
 

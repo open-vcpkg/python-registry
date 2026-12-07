@@ -1,6 +1,6 @@
 {
   "name": "py-geopandas",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Geographic pandas extensions.",
   "homepage": "https://geopandas.org",
   "license": "BSD-3-Clause",

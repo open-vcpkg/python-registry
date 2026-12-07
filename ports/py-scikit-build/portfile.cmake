@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO scikit-build/scikit-build
     REF ${VERSION}
-    SHA512 35e870d7384a67bb699d7fa66e6e0623621061828354b7a135a96ebd4c6a14947febd0bde865fb64818451164ef18b89f74a3503df75df1fc2fa7deeb3ec17b2
+    SHA512 53fe4fe3b03a57f156a4d1c2a0c828ea1c189a4e8a3ef1e48ba31182d5b28301c56ad692835bb657466ec6bd7fd4cabe2712cf1629e09d995deae7d1ceea2cc9
     HEAD_REF main
 )
 

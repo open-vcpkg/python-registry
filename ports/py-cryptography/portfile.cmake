@@ -2,7 +2,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    cryptography
     VERSION         ${VERSION}
-    SHA512          900fc42e4ab1fe5c513dba1093789a570960dfacb5714582eb2ae98db593756f8c1bbfbf5047cdf902a5a07dd52a857ccca44f15a9025fe9568bf4f310c6c203
+    SHA512          170ddcd3e31995203f71f6cc21adf8dbe251e9dd89d70ea823e90951af689181afbb980a0b4fa43b91c9bf29a7c79c5c87beed0fa691f893b104ca0d9c1d0bfd
 )
 
 if(VCPKG_TARGET_IS_WINDOWS)
