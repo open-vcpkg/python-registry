@@ -4,7 +4,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    narwhals
     VERSION         ${VERSION}
-    SHA512          6b9fb738353b459bda56f782539c2773481a6308de89991ccf8769a95bf07942b4686670452aa6409ee91d376ae3b649b1a6315f815a2f73fb645c21bab726e5
+    SHA512          bcd22d82b40d616af485c5b78ff045616662733977a1a34a402f75510d3ccb0ea87d11f892452c468fceeebb71e02665411ae5451ab6b72ad57ff051ed218ee8
 )
 
 # uv_build is not available, build with hatchling instead
