@@ -2,7 +2,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    scikit-learn
     VERSION         ${VERSION}
-    SHA512          0e1e9dc305aff9106080a329337b25ea5c48cf953dac415c7d13c5a6b6fbb5167ee9ca922c189cc553b25383e7863d40af620679965d306fb033e1578f582743
+    SHA512          1d16e84292b7b1cfa8805577dcfa1dcca3a65ebb001af528306b59ba652e4b0c3ac2a7befcc21f29c1458f3349c9098ddb56e80a9418ab053743cd8f6414fb71
     FILENAME        scikit_learn
 )
 
