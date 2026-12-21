@@ -3,7 +3,7 @@ name: 🤖 Auto update ports
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 5 * * 1"
+    - cron: "15 23 * * 0"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
