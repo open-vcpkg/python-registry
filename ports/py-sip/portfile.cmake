@@ -2,7 +2,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    sip
     VERSION         ${VERSION}
-    SHA512          5cdc551193ba87da2180aacc883d84909e18138e78e5a4460c4fb7124f7a72b3b0d2a9a379d65ffc1a09d1610cebc548ffc927b7fb0448858a8f53fb761a3cf3
+    SHA512          ea263ba8bfa78cb4276d5d29b250f267ef5a9ca17ad03374b0fee06f5d6b64575c7a18bb53a0b2ca81c63b212e8f3864970d523204a3fee2ffedb4d90966873b
 )
 
 vcpkg_python_build_and_install_wheel(SOURCE_PATH "${SOURCE_PATH}")
