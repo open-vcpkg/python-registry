@@ -61,7 +61,7 @@
       "port-version": 1
     },
     "py-calamine": {
-      "baseline": "0.10.0",
+      "baseline": "0.11.0",
       "port-version": 0
     },
     "py-certifi": {
@@ -281,7 +281,7 @@
       "port-version": 1
     },
     "py-platformdirs": {
-      "baseline": "4.15.0",
+      "baseline": "4.16.0",
       "port-version": 0
     },
     "py-plotly": {
@@ -333,7 +333,7 @@
       "port-version": 1
     },
     "py-pyparsing": {
-      "baseline": "3.3.3",
+      "baseline": "3.3.4",
       "port-version": 0
     },
     "py-pyproj": {
@@ -349,7 +349,7 @@
       "port-version": 1
     },
     "py-pyqt-builder": {
-      "baseline": "1.21.0",
+      "baseline": "1.22.0",
       "port-version": 0
     },
     "py-pyqt6": {
@@ -357,7 +357,7 @@
       "port-version": 0
     },
     "py-pyqt6-sip": {
-      "baseline": "13.13.1",
+      "baseline": "13.13.2",
       "port-version": 0
     },
     "py-pyqt6-webengine": {
@@ -385,7 +385,7 @@
       "port-version": 0
     },
     "py-pyyaml": {
-      "baseline": "6.0.4",
+      "baseline": "6.0.5",
       "port-version": 0
     },
     "py-qscintilla": {
@@ -413,11 +413,11 @@
       "port-version": 0
     },
     "py-scikit-build": {
-      "baseline": "1.0.0",
+      "baseline": "1.0.1",
       "port-version": 0
     },
     "py-scikit-build-core": {
-      "baseline": "1.2.0",
+      "baseline": "1.2.1",
       "port-version": 0
     },
     "py-scikit-learn": {
@@ -449,7 +449,7 @@
       "port-version": 1
     },
     "py-sip": {
-      "baseline": "6.17.3",
+      "baseline": "6.17.4",
       "port-version": 0
     },
     "py-six": {
@@ -457,7 +457,7 @@
       "port-version": 2
     },
     "py-soupsieve": {
-      "baseline": "4.1.5",
+      "baseline": "4.1.6",
       "port-version": 0
     },
     "py-sspilib": {
@@ -489,7 +489,7 @@
       "port-version": 0
     },
     "py-urllib3": {
-      "baseline": "2.8.0",
+      "baseline": "2.8.1",
       "port-version": 0
     },
     "py-versioneer": {
