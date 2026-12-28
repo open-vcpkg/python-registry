@@ -2,7 +2,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    maturin
     VERSION         ${VERSION}
-    SHA512          cbdf8027c95198ae5a175b459f4c828dbabad8dcb377218c3bffd0e51725c7abe04e0f80776c209aa3ae0cc3f170775067d41836e62e301116476de485c00bac
+    SHA512          deaa9c80b8b0645323c76344ec169e18128dabed6cf9d94b86a81cc166b90fdb850f916abce34630d72d4ccc6e88b37cc5baecc30e783ae828a834eb9d682ea6
 )
 
 vcpkg_get_rust(CARGO)

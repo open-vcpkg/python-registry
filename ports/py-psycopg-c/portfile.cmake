@@ -2,7 +2,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    psycopg-c
     VERSION         ${VERSION}
-    SHA512          163155343ae10de47b87cc84b24b1f066c70e9c8dfce104f6522967129358d71896acfd012f007aaf9d390759a86a15eb3f6888fb823a1ad64f0aafb57272817
+    SHA512          3132108d26119266ac3288466b38b2671e96956b5615affc4028e90c644e76f72b16f52c66ab1ad255343548833299eced8d45d8fc64e8e255bdf6f590a29195
     FILENAME        psycopg_c
     PATCHES
       env_configurable.patch

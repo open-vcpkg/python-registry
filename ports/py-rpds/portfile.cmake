@@ -4,7 +4,7 @@ vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
     PACKAGE_NAME    rpds-py
     VERSION         ${VERSION}
-    SHA512          183204755ac933d8032fdda503acd2d1f5bbb3f77a1d526f209c419d6c3880413dc479c9962ee8462725d718df5d3d1f7448242dcbd62c1dd0001520930fa15b
+    SHA512          4231e035ba941c96b6e061a9cc9a270bbbb0ae1fd5ad1a5e1e98949b462915f9d6cf7c8516bdb7af739cb528d08aa867da1d32e6c887bafcff02891a89976eca
     FILENAME        rpds_py
 )
 
