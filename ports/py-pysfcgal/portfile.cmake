@@ -2,9 +2,9 @@ set(VCPKG_BUILD_TYPE release)
 
 vcpkg_from_pythonhosted(
     OUT_SOURCE_PATH SOURCE_PATH
-    PACKAGE_NAME    pysfcgal
+    PACKAGE_NAME    PySFCGAL
     VERSION         ${VERSION}
-    SHA512          78998df1083a0c657008eee55ebe39cb0841ef7d783996cee0eee0dbee83d607cf467ba7a3edbc92eb1c60480ec1942ba2fded5f301664b6d0169b6624d9cb62
+    SHA512          7d389a6fb3e94d26dc82f26d894bb426a1e8751cfe23bc00380b065f4077a1834c17848b7e2c2faffa7a1b7497c9e7d04a809fc3fb27de401ae9b148fa4a9599
     FILENAME        pysfcgal
 )
 
