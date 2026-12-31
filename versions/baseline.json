@@ -266,7 +266,7 @@
     },
     "py-pillow": {
       "baseline": "13.0.0",
-      "port-version": 2
+      "port-version": 3
     },
     "py-pip": {
       "baseline": "26.3.1",
