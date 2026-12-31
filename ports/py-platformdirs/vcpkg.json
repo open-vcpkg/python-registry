@@ -1,6 +1,7 @@
 {
   "name": "py-platformdirs",
   "version": "4.15.0",
+  "port-version": 1,
   "description": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`.",
   "homepage": "https://platformdirs.readthedocs.io/en/latest/",
   "license": "MIT",
