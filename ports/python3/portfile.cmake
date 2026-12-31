@@ -87,6 +87,10 @@ function(make_python_pkgconfig)
     file(READ ${out_full_path} pkgconfig_file)
     string(REPLACE "-lpython${VERSION}" "-lpython${PYTHON_VERSION_MAJOR}${PYTHON_VERSION_MINOR}" pkgconfig_file "${pkgconfig_file}")
     file(WRITE ${out_full_path} "${pkgconfig_file}")
+    # Like the unix install: python3.pc / python3-embed.pc. Meson looks for the python3 module
+    # (e.g. for Cython), and its sysconfig fallback doesn't work when cross building.
+    string(REPLACE "python" "python${PYTHON_VERSION_MAJOR}" alias_file ${arg_FILE})
+    file(COPY_FILE ${out_full_path} "${arg_INSTALL_ROOT}/lib/pkgconfig/${alias_file}")
 endfunction()
 
 if(VCPKG_TARGET_IS_WINDOWS)

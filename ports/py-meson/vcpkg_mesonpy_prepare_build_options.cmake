@@ -43,6 +43,10 @@ function(vcpkg_mesonpy_prepare_build_options)
        AND "${MESON_HOST_MACHINE}${MESON_BUILD_MACHINE}" MATCHES "\\[build_machine\\][^[]*cpu_family = 'aarch64'")
         # arm64 macOS runs x86_64 binaries (Rosetta), as scripts/toolchains/osx.cmake assumes for CMake
         vcpkg_list(APPEND arg_ADDITIONAL_PROPERTIES "needs_exe_wrapper = false")
+    elseif(IS_CROSS AND VCPKG_TARGET_IS_WINDOWS AND VCPKG_TARGET_ARCHITECTURE MATCHES "^(x64|x86)$"
+       AND "${MESON_HOST_MACHINE}${MESON_BUILD_MACHINE}" MATCHES "\\[build_machine\\][^[]*cpu_family = 'aarch64'")
+        # arm64 Windows runs x64 and x86 binaries (emulation)
+        vcpkg_list(APPEND arg_ADDITIONAL_PROPERTIES "needs_exe_wrapper = false")
     endif()
     vcpkg_list(JOIN arg_ADDITIONAL_BINARIES "\n" MESON_ADDITIONAL_BINARIES)
     vcpkg_list(JOIN arg_ADDITIONAL_PROPERTIES "\n" MESON_ADDITIONAL_PROPERTIES)

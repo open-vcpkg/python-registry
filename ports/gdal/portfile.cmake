@@ -86,6 +86,8 @@ if("python" IN_LIST FEATURES)
   vcpkg_find_acquire_program(SWIG)
     list(APPEND FEATURE_OPTIONS
         "-DSWIG_EXECUTABLE:PATH=${SWIG}"
+        # From vcpkg-python-scripts: an interpreter which runs on the build machine, also when cross building
+        "-DPython_EXECUTABLE:FILEPATH=${PYTHON3}"
     )
 endif()
 

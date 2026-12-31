@@ -1,0 +1,60 @@
+diff --git a/pyqtbuild/bindings.py b/pyqtbuild/bindings.py
+index 6d78bda..b17f706 100644
+--- a/pyqtbuild/bindings.py
++++ b/pyqtbuild/bindings.py
+@@ -160,6 +160,14 @@ int main(int, char **)
+         # Run the test and capture the output as a list of lines.
+         test_exe = os.path.join(buildable.build_dir, test_exe)
+ 
++        # When cross compiling the test can't be run on the build machine.
++        # vcpkg tells when the spec doesn't (e.g. win32-msvc for arm64 on x64).
++        qt_configuration = project.builder.qt_configuration
++        if qt_configuration.get('QMAKE_SPEC') != qt_configuration.get('QMAKE_XSPEC') or os.environ.get('VCPKG_PYQTBUILD_CROSS_COMPILING'):
++            return self.handle_test_output(
++                    self._get_compiled_test_output(test_source_path,
++                            test_exe))
++
+         # Create the output file, first making sure it doesn't exist.  Note
+         # that we don't use a pipe because we may want a copy of the output for
+         # debugging purposes.
+@@ -201,6 +209,40 @@ int main(int, char **)
+ 
+         return self.handle_test_output(test_output)
+ 
++    @staticmethod
++    def _get_compiled_test_output(test_source_path, test_exe):
++        """ Return the output of a test program without running it.  The
++        tests only write string literals ('out << "..."') depending on the Qt
++        configuration at compile time, so the output is the literals which the
++        (optimizing) compiler kept in the program.
++        """
++
++        import re
++
++        with open(test_source_path) as f:
++            source = f.read()
++
++        with open(test_exe, 'rb') as f:
++            program = f.read()
++
++        literals = re.findall(r'\bout\s*<<\s*"((?:[^"\\]|\\.)*)"\s*;', source)
++
++        if len(literals) != len(re.findall(r'\bout\s*<<', source)):
++            raise UserException(
++                    "'{0}' doesn't only write string literals, so its output "
++                    "can't be determined when cross compiling".format(
++                            test_source_path))
++
++        test_output = []
++
++        for literal in literals:
++            value = literal.encode().decode('unicode_escape').encode()
++
++            if value + b'\0' in program:
++                test_output.extend(value.decode().split())
++
++        return test_output
++
+     @staticmethod
+     def _matching_files(pattern):
+         """ Return a reproducable list of files that match a pattern. """

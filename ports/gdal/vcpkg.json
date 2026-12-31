@@ -1,6 +1,7 @@
 {
   "name": "gdal",
   "version-semver": "3.13.4",
+  "port-version": 1,
   "description": "The Geographic Data Abstraction Library for reading and writing geospatial raster and vector data",
   "homepage": "https://gdal.org",
   "license": null,
@@ -296,6 +297,11 @@
       "description": "Build python bindings",
       "dependencies": [
         "py-numpy",
+        {
+          "$comment": "setup.py imports numpy in the build interpreter. When cross building on Windows, that is the host one.",
+          "name": "py-numpy",
+          "host": true
+        },
         {
           "name": "py-setuptools",
           "host": true
