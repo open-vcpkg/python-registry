@@ -1,0 +1,11 @@
+--- a/setup.py
++++ b/setup.py
+@@ -733,6 +733,8 @@
+             if _find_include_file(self, "zlib.h"):
+                 if _find_library_file(self, "z"):
+                     feature.set("zlib", "z")
++                elif sys.platform == "win32" and _find_library_file(self, "libz"):
++                    feature.set("zlib", "libz")  # zlib >= 1.4 with MSVC
+                 elif sys.platform == "win32" and _find_library_file(self, "zlib"):
+                     feature.set("zlib", "zlib")  # alternative name
+                 elif sys.platform == "win32" and _find_library_file(self, "zdll"):

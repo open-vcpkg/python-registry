@@ -7,6 +7,10 @@ set(VCPKG_BUILD_TYPE release) # No debug builds required for pure python modules
 set(VCPKG_PYTHON3_BASEDIR "${CURRENT_HOST_INSTALLED_DIR}/tools/python3")
 find_program(VCPKG_PYTHON3 NAMES python${PYTHON3_VERSION_MAJOR}.${PYTHON3_VERSION_MINOR} python${PYTHON3_VERSION_MAJOR} python PATHS "${VCPKG_PYTHON3_BASEDIR}" NO_DEFAULT_PATH)
 find_program(VCPKG_CYTHON NAMES cython PATHS "${VCPKG_PYTHON3_BASEDIR}" "${VCPKG_PYTHON3_BASEDIR}/Scripts" NO_DEFAULT_PATH)
+if(VCPKG_PYTHON3_WINDOWS_CROSS)
+  # The host interpreter, set up to build for the target (vcpkg-python-scripts)
+  set(VCPKG_PYTHON3 "${PYTHON3}")
+endif()
 
 set(ENV{PYTHON3} "${VCPKG_PYTHON3}")
 set(PYTHON3 "${VCPKG_PYTHON3}")

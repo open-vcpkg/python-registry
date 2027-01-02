@@ -6,6 +6,9 @@ vcpkg_from_pythonhosted(
     FILENAME        platformdirs
 )
 
+# The python-sbom hatch plugin embeds an SBOM into the wheel, which isn't needed here
+vcpkg_replace_string("${SOURCE_PATH}/pyproject.toml" "build.hooks.python-sbom = {}" "")
+
 vcpkg_python_build_and_install_wheel(SOURCE_PATH "${SOURCE_PATH}")
 
 vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE")

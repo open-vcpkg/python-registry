@@ -1,7 +1,7 @@
 {
   "name": "py-shapely",
   "version": "2.2.0",
-  "port-version": 1,
+  "port-version": 2,
   "description": "Manipulation and analysis of geometric objects in the Cartesian plane.",
   "homepage": "https://shapely.readthedocs.io/",
   "dependencies": [

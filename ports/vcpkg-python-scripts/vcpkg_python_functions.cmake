@@ -1,6 +1,7 @@
 set(ENV{SETUPTOOLS_SCM_PRETEND_VERSION} "${VERSION}")
 set(ENV{PDM_BUILD_SCM_VERSION} "${VERSION}")
 
+set(Z_VCPKG_PYTHON_SCRIPTS_DIR "${CMAKE_CURRENT_LIST_DIR}")
 set(z_vcpkg_python_func_python "${PYTHON3}")
 # Ports may build with the host interpreter, but the import test loads target binaries, so it needs the target one.
 # PYTHON3 can't be used: when another port config acquired a Python first, find_program keeps that one.
@@ -58,15 +59,26 @@ function(vcpkg_python_get_qmake out_var)
   endif()
   set(host_qmake "${CURRENT_HOST_INSTALLED_DIR}/tools/Qt6/bin/qmake${VCPKG_HOST_EXECUTABLE_SUFFIX}")
   set(qt_conf_template "${CURRENT_INSTALLED_DIR}/tools/Qt6/qt_release.conf")
-  if(NOT VCPKG_CROSSCOMPILING OR NOT EXISTS "${host_qmake}" OR NOT EXISTS "${qt_conf_template}" OR CMAKE_HOST_WIN32)
+  if(NOT VCPKG_CROSSCOMPILING OR NOT EXISTS "${host_qmake}" OR NOT EXISTS "${qt_conf_template}")
     message(FATAL_ERROR "No usable qmake: '${target_qmake}' is missing and a host qmake wrapper cannot be generated.")
   endif()
   set(wrapper_dir "${CURRENT_BUILDTREES_DIR}/${TARGET_TRIPLET}-qmake")
   file(MAKE_DIRECTORY "${wrapper_dir}")
   configure_file("${qt_conf_template}" "${wrapper_dir}/qt.conf")
-  file(WRITE "${wrapper_dir}/qmake" "#!/bin/sh\nexec \"${host_qmake}\" -qtconf \"${wrapper_dir}/qt.conf\" \"$@\"\n")
-  file(CHMOD "${wrapper_dir}/qmake" PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
-  set("${out_var}" "${wrapper_dir}/qmake" PARENT_SCOPE)
+  if(CMAKE_HOST_WIN32)
+    file(TO_NATIVE_PATH "${host_qmake}" host_qmake_native)
+    file(TO_NATIVE_PATH "${wrapper_dir}/qt.conf" qt_conf_native)
+    file(WRITE "${wrapper_dir}/qmake.bat" "@\"${host_qmake_native}\" -qtconf \"${qt_conf_native}\" %*\r\n")
+    set(wrapper "${wrapper_dir}/qmake.bat")
+  else()
+    file(WRITE "${wrapper_dir}/qmake" "#!/bin/sh\nexec \"${host_qmake}\" -qtconf \"${wrapper_dir}/qt.conf\" \"$@\"\n")
+    file(CHMOD "${wrapper_dir}/qmake" PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+    set(wrapper "${wrapper_dir}/qmake")
+  endif()
+  # The spec doesn't always tell that this is a cross build (e.g. win32-msvc for x64 and arm64), so tell
+  # pyqt-builder: the configuration test programs can't be run (py-pyqt-builder's cross-config-tests.patch).
+  set(ENV{VCPKG_PYQTBUILD_CROSS_COMPILING} 1)
+  set("${out_var}" "${wrapper}" PARENT_SCOPE)
 endfunction()
 
 function(vcpkg_python_build_wheel)
@@ -197,6 +209,73 @@ function(vcpkg_python_build_and_install_wheel)
   )
 endfunction()
 
+# Windows cross builds (see vcpkg-port-config.cmake): a venv of the host interpreter which builds extension
+# modules for the target. It carries the target headers and import library where setuptools/meson look for
+# them, reports the target platform and extension suffix (windows_cross_sitecustomize.py.in), and makes
+# setuptools use the compiler from vcpkg's environment.
+function(z_vcpkg_python_setup_windows_cross_python out_python)
+  if(VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
+    set(platform "win-arm64")
+    set(pcbuild_arch "arm64")
+  elseif(VCPKG_TARGET_ARCHITECTURE STREQUAL "x64")
+    set(platform "win-amd64")
+    set(pcbuild_arch "amd64")
+  elseif(VCPKG_TARGET_ARCHITECTURE STREQUAL "x86")
+    set(platform "win32")
+    set(pcbuild_arch "win32")
+  else()
+    message(FATAL_ERROR "Unsupported target architecture for Windows Python cross builds: ${VCPKG_TARGET_ARCHITECTURE}")
+  endif()
+  string(REPLACE "-" "_" platform_tag "${platform}")
+  set(z_vcpkg_python_target_platform "${platform}")
+  set(z_vcpkg_python_target_ext_suffix ".cp${PYTHON3_VERSION_MAJOR}${PYTHON3_VERSION_MINOR}-${platform_tag}.pyd")
+
+  set(python_home "${CURRENT_HOST_INSTALLED_DIR}/tools/python3")
+  set(venv "${CURRENT_BUILDTREES_DIR}/python-cross-${TARGET_TRIPLET}")
+  # pythonXY.lib, and python3.lib for the stable ABI
+  set(python_lib
+    "${CURRENT_INSTALLED_DIR}/lib/python${PYTHON3_VERSION_MAJOR}${PYTHON3_VERSION_MINOR}.lib"
+    "${CURRENT_INSTALLED_DIR}/lib/python${PYTHON3_VERSION_MAJOR}.lib"
+  )
+
+  file(REMOVE_RECURSE "${venv}")
+  # A venv launcher can't find the DLLs next to the base interpreter, so copy the interpreter (as vcpkg-get-python)
+  file(GLOB python_files LIST_DIRECTORIES false "${python_home}/*")
+  file(COPY ${python_files} DESTINATION "${venv}/Scripts")
+  if(EXISTS "${python_home}/DLLs")
+    file(COPY "${python_home}/DLLs/" DESTINATION "${venv}/DLLs")
+  endif()
+  file(WRITE "${venv}/pyvenv.cfg"
+    "home = ${python_home}\n"
+    "include-system-site-packages = false\n"
+    "version = ${PYTHON3_VERSION}\n"
+  )
+  configure_file("${Z_VCPKG_PYTHON_SCRIPTS_DIR}/windows_cross_sitecustomize.py.in" "${venv}/Lib/site-packages/sitecustomize.py" @ONLY)
+
+  # setuptools: <venv>/include is added to the include path; <venv>/libs and <venv>/PCbuild/<arch> to the library path
+  file(COPY "${CURRENT_INSTALLED_DIR}/${PYTHON3_INCLUDE}/" DESTINATION "${venv}/include")
+  foreach(lib IN LISTS python_lib)
+    if(EXISTS "${lib}")
+      file(COPY "${lib}" DESTINATION "${venv}/libs")
+      file(COPY "${lib}" DESTINATION "${venv}/PCbuild/${pcbuild_arch}")
+    endif()
+  endforeach()
+
+  # Use the compiler of the vcpkg build environment instead of letting setuptools search a VS installation
+  set(ENV{DISTUTILS_USE_SDK} 1)
+  set(ENV{MSSdk} 1)
+  set(ENV{VSCMD_ARG_TGT_ARCH} "${VCPKG_TARGET_ARCHITECTURE}")
+  set(ENV{SETUPTOOLS_EXT_SUFFIX} "${z_vcpkg_python_target_ext_suffix}")
+  # scikit-build-core looks for the import library next to the base (host) python, or via DIST_EXTRA_CONFIG.
+  # DIST_EXTRA_CONFIG is read by setuptools too, where it would replace the include and library dirs of ports.
+  set(ENV{SKBUILD_CMAKE_DEFINE}
+    "Python_LIBRARY=${venv}/libs/python${PYTHON3_VERSION_MAJOR}${PYTHON3_VERSION_MINOR}.lib;Python_SABI_LIBRARY=${venv}/libs/python${PYTHON3_VERSION_MAJOR}.lib"
+  )
+
+  message(STATUS "Using host python3 to build python modules for ${platform}")
+  set(${out_python} "${venv}/Scripts/python.exe" PARENT_SCOPE)
+endfunction()
+
 function(vcpkg_python_test_import)
   cmake_parse_arguments(
     PARSE_ARGV 0
@@ -205,6 +284,14 @@ function(vcpkg_python_test_import)
     "MODULE"
     ""
   )
+
+  if(VCPKG_PYTHON3_WINDOWS_CROSS)
+    execute_process(COMMAND "${z_vcpkg_python_test_python}" -c "" RESULT_VARIABLE target_python_runs OUTPUT_QUIET ERROR_QUIET)
+    if(NOT target_python_runs STREQUAL "0")
+      message(STATUS "Skipping import test of ${arg_MODULE}: the ${VCPKG_TARGET_ARCHITECTURE} python cannot run on this machine")
+      return()
+    endif()
+  endif()
 
   message(STATUS "Testing package!")
 

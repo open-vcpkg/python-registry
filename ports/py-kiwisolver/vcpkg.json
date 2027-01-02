@@ -1,12 +1,17 @@
 {
   "name": "py-kiwisolver",
   "version": "1.5.1",
-  "port-version": 1,
+  "port-version": 2,
   "description": "Efficient C++ implementation of the Cassowary constraint solving algorithm",
   "homepage": "https://kiwisolver.readthedocs.io/en/latest/",
   "license": null,
   "dependencies": [
     "py-cppy",
+    {
+      "$comment": "setup.py imports cppy in the build interpreter, which is the host one when cross building",
+      "name": "py-cppy",
+      "host": true
+    },
     {
       "name": "py-setuptools",
       "host": true

@@ -1,13 +1,26 @@
 {
   "name": "py-pyqt6",
   "version": "6.12.1",
+  "port-version": 1,
   "description": "Python bindings for the Qt cross platform application toolkit",
   "homepage": "https://www.riverbankcomputing.com/software/pyqt/",
   "dependencies": [
-    "py-packaging",
+    {
+      "$comment": "sip-build runs in the build interpreter, which is the host one when cross building",
+      "name": "py-packaging",
+      "host": true
+    },
     "py-ply",
     "py-pyqt-builder",
+    {
+      "name": "py-pyqt-builder",
+      "host": true
+    },
     "py-pyqt6-sip",
+    {
+      "name": "py-sip",
+      "host": true
+    },
     "python3",
     {
       "name": "qtactiveqt",

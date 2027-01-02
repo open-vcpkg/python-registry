@@ -15,6 +15,14 @@ vcpkg_extract_source_archive(
 
 file(RENAME "${SOURCE_PATH}/Python/pyproject-qt5.toml" "${SOURCE_PATH}/Python/pyproject.toml")
 
+# The version check runs a test program, which can't run when cross building. The qscintilla port has the same version.
+vcpkg_replace_string("${SOURCE_PATH}/Python/project.py"
+    [[        if self.project.qsci_external_lib:
+            return super().is_buildable()]]
+    [[        if self.project.qsci_external_lib and not os.environ.get('VCPKG_PYQTBUILD_CROSS_COMPILING'):
+            return super().is_buildable()]]
+)
+
 vcpkg_python_get_qmake(QMAKE)
 set(SIPBUILD_ARGS
     "--qmake" "${QMAKE}"

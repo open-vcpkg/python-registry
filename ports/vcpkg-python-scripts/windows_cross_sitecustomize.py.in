@@ -1,0 +1,41 @@
+# vcpkg Windows cross build interpreter: this is the host python, building extension modules for the target.
+import importlib.machinery
+import os
+import site
+import sys
+import sysconfig
+
+# Build tools (setuptools, cython, meson-python, numpy, ...) are host dependencies.
+site.addsitedir(os.path.join(sys.base_prefix, 'Lib', 'site-packages'))
+
+# Host extension modules may need DLLs from the host installed tree.
+_host_bin = os.path.join(sys.base_prefix, '..', '..', 'bin')
+if os.path.isdir(_host_bin):
+    os.add_dll_directory(os.path.abspath(_host_bin))
+
+# Report the target platform, so build backends name and tag extension modules for the target.
+# The import system was set up before this runs and keeps loading the host's own extension modules.
+_target_platform = '@z_vcpkg_python_target_platform@'
+_target_ext_suffix = '@z_vcpkg_python_target_ext_suffix@'
+
+sysconfig.get_platform = lambda: _target_platform
+_config_vars = sysconfig.get_config_vars()
+_config_vars['EXT_SUFFIX'] = _target_ext_suffix
+_config_vars['SOABI'] = _target_ext_suffix[1:-len('.pyd')]
+# Some builds query this list for the suffix (e.g. gdal). The import system uses its own copy.
+importlib.machinery.EXTENSION_SUFFIXES[:] = [_target_ext_suffix, '.pyd']
+
+# The target headers are in <venv>/include (e.g. for scikit-build-core).
+_target_include = os.path.join(sys.prefix, 'include')
+_config_vars['INCLUDEPY'] = _target_include
+_get_paths = sysconfig.get_paths
+
+
+def _target_get_paths(scheme=None, vars=None, expand=True):
+    paths = _get_paths(scheme, vars, expand) if scheme else _get_paths(vars=vars, expand=expand)
+    if expand:
+        paths['include'] = paths['platinclude'] = _target_include
+    return paths
+
+
+sysconfig.get_paths = _target_get_paths

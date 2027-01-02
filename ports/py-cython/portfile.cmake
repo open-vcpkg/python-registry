@@ -10,6 +10,10 @@ vcpkg_from_github(
 if(VCPKG_TARGET_IS_WINDOWS AND VCPKG_TARGET_ARCHITECTURE STREQUAL "arm64")
   set(ENV{_CL_} "/GL-")
   set(ENV{_LINK_} "/LTCG:OFF")
+elseif(VCPKG_TARGET_IS_WINDOWS AND VCPKG_TARGET_ARCHITECTURE STREQUAL "x64")
+  # The x64 code generation hangs on Cython.Runtime.refnanny at /O2 already (MSVC 14.50, x64 and arm64 hosted)
+  set(ENV{_CL_} "/GL- /O1")
+  set(ENV{_LINK_} "/LTCG:OFF")
 endif()
 
 vcpkg_python_build_and_install_wheel(SOURCE_PATH "${SOURCE_PATH}")

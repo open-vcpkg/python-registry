@@ -1,6 +1,11 @@
 # For very old ports whose upstream do not properly set the minimum CMake version.
 cmake_policy(SET CMP0012 NEW)
 cmake_policy(SET CMP0057 NEW)
+# When cross compiling, ports pass a build interpreter which runs on the build machine
+# (vcpkg-python-scripts' PYTHON3). The NEW behavior refuses to search for any interpreter without an emulator.
+if(CMAKE_CROSSCOMPILING AND POLICY CMP0190)
+    cmake_policy(SET CMP0190 OLD)
+endif()
 
 # This prevents the port's python.exe from overriding the Python fetched by
 # vcpkg_find_acquire_program(PYTHON3) and prevents the vcpkg toolchain from
